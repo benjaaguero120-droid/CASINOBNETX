@@ -1,0 +1,263 @@
+
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Casino BNEXT - Ruleta</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #160026;
+      color: white;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    header {
+      width: 100%;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #ff00ff;
+      background: #1d0033;
+      box-shadow: 0 0 20px #ff00ff55;
+    }
+
+    .logo {
+      font-size: 38px;
+      font-weight: bold;
+      color: #ff4dff;
+      text-shadow: 0 0 15px #ff00ff;
+    }
+
+    .saldo {
+      border: 2px solid #ff00ff;
+      padding: 12px 25px;
+      border-radius: 15px;
+      color: white;
+      box-shadow: 0 0 15px #ff00ff88;
+    }
+
+    .container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      padding: 40px 20px;
+    }
+
+    .title {
+      font-size: 55px;
+      font-weight: bold;
+      margin-bottom: 30px;
+      color: white;
+      text-shadow: 0 0 20px #ff00ff;
+    }
+
+    .roulette-container {
+      position: relative;
+      width: 500px;
+      height: 500px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 40px;
+    }
+
+    .roulette {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 10px solid #ff00ff;
+      position: relative;
+      overflow: hidden;
+      transition: transform 5s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+      box-shadow:
+        0 0 30px #ff00ff,
+        0 0 60px #9900ff;
+    }
+
+    .segment {
+      position: absolute;
+      width: 50%;
+      height: 50%;
+      transform-origin: 100% 100%;
+      clip-path: polygon(100% 100%, 0 0, 100% 0);
+    }
+
+    .segment span {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      font-size: 22px;
+      font-weight: bold;
+      transform: rotate(45deg);
+    }
+
+    .center-circle {
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      background: #240040;
+      border: 5px solid #ff00ff;
+      border-radius: 50%;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: bold;
+      box-shadow: 0 0 20px #ff00ff;
+    }
+
+    .pointer {
+      position: absolute;
+      top: -25px;
+      width: 0;
+      height: 0;
+      border-left: 25px solid transparent;
+      border-right: 25px solid transparent;
+      border-top: 50px solid #ff00ff;
+      z-index: 20;
+      filter: drop-shadow(0 0 15px #ff00ff);
+    }
+
+    button {
+      background: linear-gradient(45deg, #ff00ff, #7a00ff);
+      border: none;
+      padding: 18px 50px;
+      border-radius: 15px;
+      font-size: 24px;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 0 20px #ff00ff88;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 35px #ff00ff;
+    }
+
+    .result {
+      margin-top: 25px;
+      font-size: 32px;
+      color: #ff99ff;
+      text-shadow: 0 0 10px #ff00ff;
+    }
+
+    @media(max-width: 600px) {
+      .roulette-container {
+        width: 340px;
+        height: 340px;
+      }
+
+      .title {
+        font-size: 38px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">🎰 CASINO BNEXT</div>
+    <div class="saldo">Saldo: $0 ARS</div>
+  </header>
+
+  <div class="container">
+    <div class="title">RULETA BNEXT</div>
+
+    <div class="roulette-container">
+      <div class="pointer"></div>
+
+      <div class="roulette" id="roulette">
+
+        <div class="segment" style="background:#ff0055; transform: rotate(0deg) skewY(-60deg);">
+          <span>100</span>
+        </div>
+
+        <div class="segment" style="background:#7a00ff; transform: rotate(45deg) skewY(-60deg);">
+          <span>200</span>
+        </div>
+
+        <div class="segment" style="background:#00c3ff; transform: rotate(90deg) skewY(-60deg);">
+          <span>500</span>
+        </div>
+
+        <div class="segment" style="background:#00ff99; transform: rotate(135deg) skewY(-60deg);">
+          <span>1000</span>
+        </div>
+
+        <div class="segment" style="background:#ff8800; transform: rotate(180deg) skewY(-60deg);">
+          <span>50</span>
+        </div>
+
+        <div class="segment" style="background:#ff00ff; transform: rotate(225deg) skewY(-60deg);">
+          <span>250</span>
+        </div>
+
+        <div class="segment" style="background:#ff3333; transform: rotate(270deg) skewY(-60deg);">
+          <span>750</span>
+        </div>
+
+        <div class="segment" style="background:#00bfff; transform: rotate(315deg) skewY(-60deg);">
+          <span>JACKPOT</span>
+        </div>
+
+      </div>
+
+      <div class="center-circle">BNEXT</div>
+    </div>
+
+    <button onclick="spinRoulette()">GIRAR RULETA</button>
+
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    const roulette = document.getElementById('roulette');
+    const result = document.getElementById('result');
+
+    const premios = [
+      '100 ARS',
+      '200 ARS',
+      '500 ARS',
+      '1000 ARS',
+      '50 ARS',
+      '250 ARS',
+      '750 ARS',
+      'JACKPOT 🔥'
+    ];
+
+    let rotation = 0;
+
+    function spinRoulette() {
+      const random = Math.floor(Math.random() * 360);
+      rotation += 1440 + random;
+
+      roulette.style.transform = `rotate(${rotation}deg)`;
+
+      const sector = Math.floor((360 - (random % 360)) / 45) % 8;
+
+      setTimeout(() => {
+        result.innerHTML = `🎉 Ganaste: ${premios[sector]}`;
+      }, 5000);
+    }
+  </script>
+
+</body>
+</html>
+```
+
+

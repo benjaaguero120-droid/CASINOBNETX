@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CASINO BNEXT</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:linear-gradient(180deg,#120022,#240046,#3c096c);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+}
+
+.container{
+    width:90%;
+    max-width:450px;
+    background:#1b0033;
+    padding:30px;
+    border-radius:25px;
+    border:2px solid #d946ef;
+    box-shadow:0 0 25px rgba(217,70,239,0.5);
+}
+
+.logo{
+    text-align:center;
+    font-size:34px;
+    font-weight:bold;
+    color:#f0abfc;
+    margin-bottom:25px;
+}
+
+h2{
+    text-align:center;
+    margin-bottom:20px;
+    color:#e879f9;
+}
+
+label{
+    display:block;
+    margin-top:18px;
+    margin-bottom:8px;
+    color:#f5d0fe;
+}
+
+input, select{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:#32005f;
+    color:white;
+    font-size:16px;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    margin-top:28px;
+    border:none;
+    border-radius:15px;
+    background:#d946ef;
+    color:white;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#f472b6;
+    transform:scale(1.03);
+}
+
+.mensaje{
+    margin-top:20px;
+    text-align:center;
+    padding:14px;
+    border-radius:12px;
+    background:#052e16;
+    color:#86efac;
+    display:none;
+}
+
+hr{
+    margin:35px 0;
+    border:1px solid #5b21b6;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="logo">
+        🎰 CASINO BNEXT
+    </div>
+
+    <!-- LOGIN -->
+
+    <h2>Ingresar al Casino</h2>
+
+    <label>Usuario</label>
+    <input type="text" id="usuarioLogin" placeholder="Tu usuario">
+
+    <label>Contraseña</label>
+    <input type="password" id="passwordLogin" placeholder="Tu contraseña">
+
+    <button onclick="iniciarSesion()">
+        Ingresar
+    </button>
+
+    <div class="mensaje" id="mensajeLogin">
+        ✅ Sesión iniciada correctamente
+    </div>
+
+    <hr>
+
+    <!-- RECARGA -->
+
+    <h2>Cargar Fichas</h2>
+
+    <label>Usuario que recibirá las fichas</label>
+    <input type="text" id="usuarioRecarga" placeholder="Usuario del casino">
+
+    <label>Monto a cargar</label>
+    <input type="number" id="monto" placeholder="Ej: 5000">
+
+    <label>Método de pago</label>
+    <select id="metodo">
+        <option>Mercado Pago</option>
+        <option>Visa</option>
+        <option>MasterCard</option>
+        <option>Transferencia</option>
+    </select>
+
+    <button onclick="cargarFichas()">
+        💎 Cargar fichas
+    </button>
+
+    <div class="mensaje" id="mensajeCarga">
+        ✅ Fichas cargadas correctamente
+    </div>
+
+</div>
+
+<script>
+
+function iniciarSesion(){
+
+    let usuario = document.getElementById("usuarioLogin").value;
+    let password = document.getElementById("passwordLogin").value;
+
+    if(usuario === "" || password === ""){
+        alert("Completá usuario y contraseña");
+        return;
+    }
+
+    document.getElementById("mensajeLogin").style.display = "block";
+}
+
+function cargarFichas(){
+
+    let usuario = document.getElementById("usuarioRecarga").value;
+    let monto = document.getElementById("monto").value;
+
+    if(usuario === "" || monto === ""){
+        alert("Completá los datos");
+        return;
+    }
+
+    document.getElementById("mensajeCarga").style.display = "block";
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CASINO BNEXT</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      background: linear-gradient(180deg,#120022,#240046,#3c096c);
+      color:white;
+    }
+
+    header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:20px;
+      background:#1a0033;
+      border-bottom:2px solid #a855f7;
+      position:sticky;
+      top:0;
+    }
+
+    .logo{
+      font-size:32px;
+      font-weight:bold;
+      color:#d946ef;
+    }
+
+    .saldo{
+      background:#2d004d;
+      padding:10px 18px;
+      border-radius:15px;
+      border:2px solid #c026d3;
+    }
+
+    .banner{
+      width:90%;
+      margin:20px auto;
+      border-radius:20px;
+      overflow:hidden;
+      box-shadow:0 0 20px #c026d3;
+    }
+
+    .banner img{
+      width:100%;
+      height:300px;
+      object-fit:cover;
+    }
+
+    .banner-text{
+      position:absolute;
+      margin-top:-180px;
+      padding-left:40px;
+    }
+
+    .banner-text h1{
+      font-size:50px;
+      color:#fff;
+    }
+
+    .banner-text p{
+      font-size:22px;
+      color:#f0abfc;
+    }
+
+    .categorias{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:20px;
+      padding:30px;
+    }
+
+    .card{
+      background:#2d004d;
+      border:2px solid #c026d3;
+      border-radius:20px;
+      overflow:hidden;
+      transition:0.3s;
+      cursor:pointer;
+      box-shadow:0 0 10px rgba(255,0,255,0.4);
+    }
+
+    .card:hover{
+      transform:scale(1.05);
+      box-shadow:0 0 25px #d946ef;
+    }
+
+    .card img{
+      width:100%;
+      height:180px;
+      object-fit:cover;
+    }
+
+    .card h2{
+      padding:15px;
+      color:#f0abfc;
+    }
+
+    .card p{
+      padding:0 15px 20px;
+      color:#ddd;
+    }
+
+    footer{
+      text-align:center;
+      padding:25px;
+      background:#1a0033;
+      margin-top:30px;
+      border-top:2px solid #a855f7;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">🎰 CASINO BNEXT</div>
+    <div class="saldo">Saldo: $0 ARS</div>
+  </header>
+
+  <section class="banner">
+    <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=1400&auto=format&fit=crop" alt="casino">
+    
+    <div class="banner-text">
+      <h1>CASINO BNEXT</h1>
+      <p>Jugá online y ganá en grande</p>
+    </div>
+  </section>
+
+  <section class="categorias">
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1596838132731-3301c3fd4317?q=80&w=1200&auto=format&fit=crop" alt="">
+      <h2>🎲 Casino</h2>
+      <p>Ruletas, tragamonedas y mucho más.</p>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1518546305927-5a555bb7020d?q=80&w=1200&auto=format&fit=crop" alt="">
+      <h2>🃏 Poker</h2>
+      <p>Mesas en vivo con jugadores reales.</p>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1511882150382-421056c89033?q=80&w=1200&auto=format&fit=crop" alt="">
+      <h2>⚽ Deportes</h2>
+      <p>Apostá a fútbol, tenis y eSports.</p>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1606166325683-e6deb697d301?q=80&w=1200&auto=format&fit=crop" alt="">
+      <h2>🚀 Crash Games</h2>
+      <p>Multiplicadores rápidos y adrenalina total.</p>
+    </div>
+
+  </section>
+
+  <footer>
+    © 2026 CASINO BNEXT - Todos los derechos reservados
+  </footer>
+
+</body>
+</html>
